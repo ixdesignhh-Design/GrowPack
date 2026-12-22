@@ -1,27 +1,70 @@
-// Menu mobilne
-const menuBtn = document.getElementById('menuBtn');
-const menu = document.getElementById('menu');
-function setMenu(open) {
-  menu.classList.toggle('open', open);
-  menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.textContent = open ? 'Zamknij' : 'Menu';
-}
-menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
-});
+// Teksty formularza w językach strony
+const T = {
+  pl: { off: 'Formularz nie jest jeszcze aktywny. Zapytanie nie zostało wysłane.', subject: 'Zapytanie', name: 'Firma / imię', topic: 'Temat', spec: 'Specyfikacja',
+        ready: to => `Wiadomość jest gotowa w Twoim programie pocztowym, wystarczy ją wysłać. Jeśli się nie otworzył, napisz na ${to}.` },
+  de: { off: 'Das Formular ist noch nicht aktiv. Ihre Anfrage wurde nicht gesendet.', subject: 'Anfrage', name: 'Firma / Name', topic: 'Thema', spec: 'Spezifikation',
+        ready: to => `Die Nachricht ist in Ihrem E-Mail-Programm vorbereitet und muss nur noch gesendet werden. Falls es sich nicht geöffnet hat, schreiben Sie an ${to}.` },
+  en: { off: 'This form is not active yet. Your enquiry has not been sent.', subject: 'Enquiry', name: 'Company / name', topic: 'Topic', spec: 'Specification',
+        ready: to => `The message is ready in your email app, just press send. If it did not open, write to ${to}.` }
+}[document.documentElement.lang];
 
-// Pojawianie się sekcji
-const revealer = new IntersectionObserver(entries => {
-  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('visible'); revealer.unobserve(e.target); }
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => revealer.observe(el));
+// Zakładki: adres po # wybiera sekcję
+const sections = [...document.querySelectorAll('main > section')];
+const views = [...new Set(sections.map(s => s.dataset.view))];
+const tabs = document.getElementById('tabs');
+const sub = document.getElementById('sub');
+const pager = document.getElementById('pager');
+let current = null;
+
+function link(section, text) {
+  const a = document.createElement('a');
+  a.href = '#' + section.id;
+  a.textContent = text ?? section.dataset.tab;
+  if (section === current) a.setAttribute('aria-current', 'page');
+  return a;
+}
+function centre(nav) {
+  const a = nav.querySelector('[aria-current]');
+  if (a) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+}
+function show() {
+  const target = document.getElementById(location.hash.slice(1));
+  const next = target?.closest('main > section') ?? sections[0];
+  if (next !== current) {
+    current = next;
+    sections.forEach(s => s.classList.toggle('active', s === current));
+    const view = current.dataset.view;
+    for (const a of tabs.children) {
+      const same = document.querySelector(a.getAttribute('href')).dataset.view === view;
+      same ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    }
+    const group = sections.filter(s => s.dataset.view === view);
+    sub.hidden = group.length < 2;
+    sub.replaceChildren(...group.map(s => link(s)));
+    const i = sections.indexOf(current);
+    pager.hidden = i === 0;
+    pager.replaceChildren(...[
+      i > 0 && link(sections[i - 1], '← ' + sections[i - 1].dataset.tab),
+      sections[i + 1] && link(sections[i + 1], sections[i + 1].dataset.tab + ' →')
+    ].filter(Boolean));
+    centre(tabs); centre(sub);
+    progress = views.indexOf(view) / (views.length - 1);
+  }
+  // Zmiana języka zostawia czytelnika w tej samej zakładce
+  document.querySelectorAll('#langs a').forEach(a => { a.hash = '#' + current.id; });
+  if (target && target !== current && current.contains(target)) target.scrollIntoView({ block: 'center' });
+  else scrollTo(0, 0);
+}
+let progress = 0;
+document.querySelector(`#langs [hreflang="${document.documentElement.lang}"]`).setAttribute('aria-current', 'true');
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('hashchange', show);
+show();
 
 // Przyciski oferty ustawiają temat zapytania
 const form = document.getElementById('orderForm');
 document.querySelectorAll('[data-interest]').forEach(a =>
-  a.addEventListener('click', () => { form.elements.interest.value = a.dataset.interest; }));
+  a.addEventListener('click', () => { form.elements.interest.value = document.querySelectorAll('[name=interest]')[a.dataset.interest].value; }));
 
 // Formularz: otwiera program pocztowy z gotową wiadomością (adres w atrybucie data-email)
 form.addEventListener('submit', e => {
@@ -29,22 +72,22 @@ form.addEventListener('submit', e => {
   const status = document.getElementById('formStatus');
   const to = form.dataset.email;
   if (!to) {
-    status.textContent = 'Formularz nie jest jeszcze aktywny. Zapytanie nie zostało wysłane.';
+    status.textContent = T.off;
     return;
   }
   const f = form.elements;
-  const subject = `Zapytanie: ${f.interest.value}`;
-  const body = `Firma / imię: ${f.name.value}\nE-mail: ${f.email.value}\nTemat: ${f.interest.value}\n\nSpecyfikacja:\n${f.spec.value}`;
+  const subject = `${T.subject}: ${f.interest.value}`;
+  const body = `${T.name}: ${f.name.value}\nE-mail: ${f.email.value}\n${T.topic}: ${f.interest.value}\n\n${T.spec}:\n${f.spec.value}`;
   location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  status.textContent = `Wiadomość jest gotowa w Twoim programie pocztowym, wystarczy ją wysłać. Jeśli się nie otworzył, napisz na ${to}.`;
+  status.textContent = T.ready(to);
 });
 
-// Grzybnia w tle: gęstnieje wraz ze scrollem
+// Grzybnia w tle: gęstnieje z każdą kolejną zakładką
 {
   const canvas = document.getElementById('mycelium');
   const ctx = canvas.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let width, height, hyphae = [], progress = 0;
+  let width, height, hyphae = [];
 
   const spawn = (x, y, angle) => {
     const top = Math.random() > 0.5;
@@ -97,9 +140,6 @@ form.addEventListener('submit', e => {
     requestAnimationFrame(animate);
   };
   addEventListener('resize', resize);
-  addEventListener('scroll', () => {
-    progress = Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
-  }, { passive: true });
   resize();
   if (!still) animate();
 }

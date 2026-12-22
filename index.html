@@ -7,6 +7,10 @@
 <meta name="description" content="Opakowania z grzybni i odpadów rolniczych zamiast styropianu: jak powstają, jakie mają właściwości, porównanie z EPS, zastosowania, PPWR i zapytanie o wycenę.">
 <meta name="theme-color" content="#050505">
 <link rel="canonical" href="https://ixdesignhh-design.github.io/GrowPack/">
+<link rel="alternate" hreflang="pl" href="https://ixdesignhh-design.github.io/GrowPack/">
+<link rel="alternate" hreflang="de" href="https://ixdesignhh-design.github.io/GrowPack/de/">
+<link rel="alternate" hreflang="en" href="https://ixdesignhh-design.github.io/GrowPack/en/">
+<link rel="alternate" hreflang="x-default" href="https://ixdesignhh-design.github.io/GrowPack/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="GrowPack IX: opakowania z grzybni">
@@ -16,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23cbfb45'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -24,27 +28,34 @@
 <canvas id="mycelium" aria-hidden="true"></canvas>
 
 <header class="nav">
-  <a href="#top" class="logo"><span class="logo-box"></span>GrowPack</a>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  <nav id="menu" aria-label="Główna nawigacja">
+  <a href="#start" class="logo"><span class="logo-box"></span>GrowPack</a>
+  <nav class="tabs" id="tabs" aria-label="Główna nawigacja">
+    <a href="#start">Start</a>
     <a href="#material">Materiał</a>
     <a href="#process">Proces</a>
     <a href="#uses">Zastosowania</a>
-    <a href="#tech">Oferta</a>
-    <a href="#faq">Pytania</a>
-    <a href="#order" class="nav-cta">Kontakt</a>
+    <a href="#offer">Oferta</a>
+    <a href="#faq">Wiedza</a>
+    <a href="#contact">Kontakt</a>
+  </nav>
+  <nav class="langs" id="langs" aria-label="Język">
+    <a href="./" hreflang="pl" lang="pl" aria-label="Polski">PL</a>
+    <a href="de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+    <a href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
+  <nav class="sub wrap" id="sub" aria-label="Podstrony" hidden></nav>
+
+  <section id="start" class="hero" data-view="start" data-tab="Start">
     <div class="hero-text">
       <p class="tagline" lang="en">Grown, not manufactured</p>
       <h1>Forma, która <em>oddycha</em> naturą.</h1>
       <p class="lead">Porzucamy toksyczny styropian. Hodujemy opakowania z grzybni i odpadów rolniczych, tworząc kompostowalną alternatywę dla przemysłu i klienta detalicznego.</p>
       <div class="actions">
-        <a href="#order" class="btn btn-solid" data-interest="Matryce dedykowane">Zamówienia hurtowe</a>
-        <a href="#tech" class="btn btn-outline">Zobacz ofertę</a>
+        <a href="#contact" class="btn btn-solid" data-interest="0">Zamówienia hurtowe</a>
+        <a href="#offer" class="btn btn-outline">Zobacz ofertę</a>
       </div>
     </div>
     <div class="hero-visual">
@@ -52,12 +63,12 @@
     </div>
   </section>
 
-  <section id="material" class="wrap">
-    <div class="section-head reveal">
+  <section id="material" class="wrap" data-view="material" data-tab="Skład">
+    <div class="section-head">
       <h2>Czym jest opakowanie z grzybni?</h2>
       <p>To kompozyt dwóch naturalnych składników: rozdrobnionych resztek roślinnych i grzybni, czyli sieci cienkich strzępek, z których zbudowany jest grzyb.</p>
     </div>
-    <div class="explain reveal">
+    <div class="explain">
       <img src="img/chityna.webp" width="1200" height="896" loading="lazy" alt="Splecione strzępki grzybni w dużym powiększeniu">
       <div>
         <p>Strzępki przerastają słomę lub paździerze konopne i spajają je w jedną, lekką bryłę. Grzybnia działa jak naturalny klej, więc materiał nie potrzebuje syntetycznych żywic ani spieniania tworzyw z ropy.</p>
@@ -71,12 +82,26 @@
     </div>
   </section>
 
-  <section class="impact wrap">
-    <div class="impact-head reveal">
+  <section id="properties" class="facts" data-view="material" data-tab="Właściwości">
+    <div class="wrap">
+      <h2>Co potrafi grzybnia</h2>
+      <dl>
+        <div><dt>Amortyzuje</dt><dd>Porowata struktura ugina się i rozprasza energię uderzenia. Twardość dobiera się gęstością i rodzajem włókien.</dd></div>
+        <div><dt>Izoluje</dt><dd>Przewodność cieplna jest zbliżona do popularnych pianek, dlatego z grzybni powstają też pudełka chłodnicze.</dd></div>
+        <div><dt>Odpycha krople</dt><dd>Skórka z grzybni jest hydrofobowa. W badaniu kompozytu z otrąb kąt zwilżania wyniósł 106–120° <a href="#src-10">[10]</a>. To ochrona przed zachlapaniem, nie przed zanurzeniem.</dd></div>
+        <div><dt>Ogranicza ogień</dt><dd>W testach kompozyty z grzybni wydzielały mniej ciepła i dymu niż pianka z polistyrenu ekstrudowanego <a href="#src-8">[8]</a>.</dd></div>
+        <div><dt>Wykorzystuje odpady</dt><dd>Bazą są słoma i konopie, czyli produkty uboczne rolnictwa. Surowiec nie konkuruje z produkcją żywności.</dd></div>
+        <div><dt>Przyjmuje kształt</dt><dd>Rośnie w formie, więc odwzorowuje gniazda, żebra i tłoczone logo bez cięcia i odpadów z obróbki.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="carbon" class="impact wrap" data-view="material" data-tab="Ślad węglowy">
+    <div class="impact-head">
       <h2>Do 61% mniejszy ślad węglowy.</h2>
       <p>W analizie cyklu życia z 2025 roku porównano ochronę telewizora 32″ styropianem i trzema wariantami pianki z grzybni. Każdy wypadł lepiej niż styropian <a href="#src-4">[4]</a>. Badanie uczelni Chalmers podaje dla kompozytów z grzybni emisję CO₂ niższą nawet o 72% <a href="#src-10">[10]</a>.</p>
     </div>
-    <div class="chart reveal">
+    <div class="chart">
       <p class="chart-title">Potencjał tworzenia efektu cieplarnianego, kg CO₂e na opakowanie</p>
       <div class="row"><span>Styropian (EPS)</span><i class="eps" style="width:100%"></i><b>3,35</b></div>
       <div class="row"><span>Grzybnia MBF150</span><i style="width:96.7%"></i><b>3,24</b></div>
@@ -84,48 +109,18 @@
       <div class="row"><span>Grzybnia MBF50</span><i style="width:39.4%"></i><b>1,32</b></div>
       <p class="note">Wniosek dla projektanta: o wyniku decyduje ilość materiału. Dlatego formę projektuje się tak, żeby chroniła produkt przy jak najmniejszej masie. Wyniki dotyczą badanego opakowania, a nie każdego produktu.</p>
     </div>
-    <div class="versus reveal">
+    <div class="versus">
       <div><h3>Styropian w środowisku</h3><p>Szacunki trwałości są bardzo rozbieżne: od 50 lat (NOAA) po tysiące lat (UNEP). Światło słoneczne przyspiesza rozpad, ale w cieniu i pod ziemią proces trwa znacznie dłużej <a href="#src-5">[5]</a>.</p></div>
       <div><h3>Grzybnia w kompoście</h3><p>Pokruszona i wilgotna rozkłada się w tygodnie, bo składa się z materii roślinnej i grzyba. Tempo zależy od temperatury, wilgotności i wielkości kawałków.</p></div>
     </div>
   </section>
 
-  <section id="process" class="wrap">
-    <div class="section-head reveal">
-      <h2>Inżynieria wzrostu</h2>
-      <p>Od biomasy po naturalne spajanie strukturą chitynową.</p>
-    </div>
-    <ol class="process reveal">
-      <li><img src="img/mieszanie.webp" width="663" height="373" loading="lazy" alt="Biomasa wsypywana do leja silosu"></li>
-      <li><img src="img/formowanie.webp" width="1200" height="896" loading="lazy" alt="Dłonie w rękawicach dociskające substrat w formie"></li>
-    </ol>
-    <ol class="steps reveal">
-      <li><h3>Przygotowanie biomasy</h3><p>Słomę i paździerze konopne rozdrabnia się, nawilża i podgrzewa, żeby usunąć konkurencyjne mikroorganizmy.</p></li>
-      <li><h3>Zaszczepienie</h3><p>Do czystego substratu trafia żywa grzybnia. Równomierne wymieszanie decyduje o jednolitej strukturze.</p></li>
-      <li><h3>Formowanie</h3><p>Mieszanką wypełnia się formę odpowiadającą kształtowi produktu. Prototypowe formy można wydrukować w 3D.</p></li>
-      <li><h3>Wzrost</h3><p>Strzępki przerastają substrat i wiążą go w całość. W projekcie Purdue University trwało to 10 dni w 28 °C <a href="#src-6">[6]</a>, a czas zależy od gatunku i receptury.</p></li>
-      <li><h3>Suszenie</h3><p>Ciepło zatrzymuje wzrost i utrwala kształt. W tym samym projekcie wystarczyła doba w 80 °C. Materiał staje się lekki i sztywny.</p></li>
-    </ol>
-  </section>
-
-  <section id="uses" class="wrap">
-    <div class="section-head reveal">
-      <h2>Co można w nim wysłać?</h2>
-      <p>Grzybnia sprawdza się tam, gdzie produkt trzeba unieruchomić, zamortyzować albo odizolować od temperatury.</p>
-    </div>
-    <div class="uses reveal">
-      <figure><img src="img/wino.webp" width="1280" height="960" loading="lazy" alt="Butelka wina w dwuczęściowym opakowaniu z grzybni"><figcaption><h3>Wino, oliwa i szkło</h3><p>Gniazdo dopasowane do butelki trzyma ją na całej długości, więc szkło nie obija się w kartonie. Dwie połówki można powtarzać w układach na 1, 2 lub 3 butelki.</p></figcaption></figure>
-      <figure><img src="img/elektronika.webp" width="1280" height="960" loading="lazy" alt="Urządzenie elektroniczne w narożnikach ochronnych z grzybni"><figcaption><h3>Elektronika i AGD</h3><p>Profile krawędziowe zastępują styropianowe kształtki w kartonie. Chronią narożniki, czyli miejsca najbardziej narażone przy upadku.</p></figcaption></figure>
-      <figure><img src="img/kosmetyki.webp" width="480" height="360" loading="lazy" alt="Flakon perfum w opakowaniu z grzybni"><figcaption><h3>Kosmetyki i produkty premium</h3><p>Naturalna faktura jest częścią doświadczenia rozpakowania. Na powierzchni można odcisnąć logo bez farby i naklejek.</p></figcaption></figure>
-    </div>
-  </section>
-
-  <section id="compare" class="wrap">
-    <div class="section-head reveal">
+  <section id="compare" class="wrap" data-view="material" data-tab="Porównanie z EPS">
+    <div class="section-head">
       <h2>Grzybnia czy styropian?</h2>
       <p>Uczciwe zestawienie. Grzybnia nie wygrywa w każdej kategorii i warto to wiedzieć przed zmianą opakowania.</p>
     </div>
-    <div class="table reveal">
+    <div class="table">
       <table>
         <thead><tr><th scope="col">Cecha</th><th scope="col">Kompozyt z grzybni</th><th scope="col">Styropian (EPS)</th></tr></thead>
         <tbody>
@@ -142,59 +137,9 @@
     </div>
   </section>
 
-  <section id="tech" class="wrap">
-    <div class="section-head reveal">
-      <h2>Modele współpracy</h2>
-      <p>Od seryjnej produkcji po pojedynczy, autorski projekt.</p>
-    </div>
-    <div class="offers reveal">
-      <article>
-        <img src="img/b2b.webp" width="664" height="996" loading="lazy" alt="Hala produkcyjna z linią transportową i regałami" style="object-position:50% 78%">
-        <div>
-          <p class="who">B2B</p>
-          <h3>Matryce dedykowane</h3>
-          <p>Dla dużych przedsiębiorstw. Projektujemy i drukujemy formy pod kształt Twojego produktu. Gwarantowana skala i powtarzalność biomasy.</p>
-          <a href="#order" class="btn btn-outline" data-interest="Matryce dedykowane">Rozpocznij projekt</a>
-        </div>
-      </article>
-      <article>
-        <img src="img/detal.webp" width="1200" height="896" loading="lazy" alt="Butelka w opakowaniu z grzybni">
-        <div>
-          <p class="who">Detal i e-commerce</p>
-          <h3>Formy standardowe</h3>
-          <p>Dla mniejszych firm i e-commerce. Pudełka na wino, słoiki i elektronikę dostępne od ręki, bez kosztów przygotowania matrycy.</p>
-          <a href="#order" class="btn btn-outline" data-interest="Formy standardowe">Zapytaj o formy</a>
-        </div>
-      </article>
-      <article>
-        <img src="img/substrat.webp" width="1280" height="960" loading="lazy" alt="Forma wypełniona substratem, obok gotowa donica z grzybni">
-        <div>
-          <p class="who">Grow it yourself</p>
-          <h3>Zestawy substratu</h3>
-          <p>Dla projektantów i hobbystów. Otrzymujesz zaszczepioną, żywą biomasę gotową do wypełnienia Twoich autorskich form.</p>
-          <a href="#order" class="btn btn-outline" data-interest="Zestawy substratu">Zapytaj o substrat</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="facts" class="facts">
-    <div class="wrap">
-      <h2 class="reveal">Co potrafi grzybnia</h2>
-      <dl class="reveal">
-        <div><dt>Amortyzuje</dt><dd>Porowata struktura ugina się i rozprasza energię uderzenia. Twardość dobiera się gęstością i rodzajem włókien.</dd></div>
-        <div><dt>Izoluje</dt><dd>Przewodność cieplna jest zbliżona do popularnych pianek, dlatego z grzybni powstają też pudełka chłodnicze.</dd></div>
-        <div><dt>Odpycha krople</dt><dd>Skórka z grzybni jest hydrofobowa. W badaniu kompozytu z otrąb kąt zwilżania wyniósł 106–120° <a href="#src-10">[10]</a>. To ochrona przed zachlapaniem, nie przed zanurzeniem.</dd></div>
-        <div><dt>Ogranicza ogień</dt><dd>W testach kompozyty z grzybni wydzielały mniej ciepła i dymu niż pianka z polistyrenu ekstrudowanego <a href="#src-8">[8]</a>.</dd></div>
-        <div><dt>Wykorzystuje odpady</dt><dd>Bazą są słoma i konopie, czyli produkty uboczne rolnictwa. Surowiec nie konkuruje z produkcją żywności.</dd></div>
-        <div><dt>Przyjmuje kształt</dt><dd>Rośnie w formie, więc odwzorowuje gniazda, żebra i tłoczone logo bez cięcia i odpadów z obróbki.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="compost">
+  <section id="compost" class="compost" data-view="material" data-tab="Kompostowanie">
     <img src="img/kompost.webp" width="1280" height="960" loading="lazy" alt="Kawałki opakowania z grzybni na ziemi, obok kiełkujące rośliny">
-    <div class="reveal">
+    <div>
       <h2>Po rozpakowaniu do ogrodu.</h2>
       <ol>
         <li><strong>Oddziel</strong> karton, taśmy i etykiety.</li>
@@ -205,23 +150,75 @@
     </div>
   </section>
 
-  <section id="law" class="wrap">
-    <div class="section-head reveal">
-      <h2>Nowe prawo opakowaniowe w UE</h2>
-      <p>Rozporządzenie PPWR (UE) 2025/40 zmienia wymagania wobec firm, które pakują i wysyłają produkty <a href="#src-11">[11]</a>.</p>
+  <section id="process" class="wrap" data-view="process" data-tab="Proces">
+    <div class="section-head">
+      <h2>Inżynieria wzrostu</h2>
+      <p>Od biomasy po naturalne spajanie strukturą chitynową.</p>
     </div>
-    <ol class="dates reveal">
-      <li><strong>11.02.2025</strong><p>Rozporządzenie wchodzi w życie.</p></li>
-      <li class="now"><strong>12.08.2026</strong><p>Rozpoczyna się stosowanie przepisów. Kolejne obowiązki dochodzą etapami.</p></li>
-      <li><strong>12.02.2028</strong><p>Pustą przestrzeń w opakowaniach sprzedażowych trzeba ograniczyć do niezbędnego minimum.</p></li>
-      <li><strong>od 2030</strong><p>Najwyżej 50% pustej przestrzeni w opakowaniach zbiorczych, transportowych i e-commerce. Termin może się przesunąć wraz z aktem wykonawczym.</p></li>
+    <ol class="process">
+      <li><img src="img/mieszanie.webp" width="663" height="373" loading="lazy" alt="Biomasa wsypywana do leja silosu"></li>
+      <li><img src="img/formowanie.webp" width="1200" height="896" loading="lazy" alt="Dłonie w rękawicach dociskające substrat w formie"></li>
     </ol>
-    <p class="note reveal">Wypełniacze, takie jak folia bąbelkowa, poduszki powietrzne i papier, liczą się jako pusta przestrzeń. Kształtka dopasowana do produktu pomaga zmniejszyć karton. To informacja ogólna, nie porada prawna.</p>
+    <ol class="steps">
+      <li><h3>Przygotowanie biomasy</h3><p>Słomę i paździerze konopne rozdrabnia się, nawilża i podgrzewa, żeby usunąć konkurencyjne mikroorganizmy.</p></li>
+      <li><h3>Zaszczepienie</h3><p>Do czystego substratu trafia żywa grzybnia. Równomierne wymieszanie decyduje o jednolitej strukturze.</p></li>
+      <li><h3>Formowanie</h3><p>Mieszanką wypełnia się formę odpowiadającą kształtowi produktu. Prototypowe formy można wydrukować w 3D.</p></li>
+      <li><h3>Wzrost</h3><p>Strzępki przerastają substrat i wiążą go w całość. W projekcie Purdue University trwało to 10 dni w 28 °C <a href="#src-6">[6]</a>, a czas zależy od gatunku i receptury.</p></li>
+      <li><h3>Suszenie</h3><p>Ciepło zatrzymuje wzrost i utrwala kształt. W tym samym projekcie wystarczyła doba w 80 °C. Materiał staje się lekki i sztywny.</p></li>
+    </ol>
   </section>
 
-  <section id="faq" class="wrap faq">
-    <h2 class="reveal">Częste pytania</h2>
-    <div class="reveal">
+  <section id="uses" class="wrap" data-view="uses" data-tab="Zastosowania">
+    <div class="section-head">
+      <h2>Co można w nim wysłać?</h2>
+      <p>Grzybnia sprawdza się tam, gdzie produkt trzeba unieruchomić, zamortyzować albo odizolować od temperatury.</p>
+    </div>
+    <div class="uses">
+      <figure><img src="img/wino.webp" width="1280" height="960" loading="lazy" alt="Butelka wina w dwuczęściowym opakowaniu z grzybni"><figcaption><h3>Wino, oliwa i szkło</h3><p>Gniazdo dopasowane do butelki trzyma ją na całej długości, więc szkło nie obija się w kartonie. Dwie połówki można powtarzać w układach na 1, 2 lub 3 butelki.</p></figcaption></figure>
+      <figure><img src="img/elektronika.webp" width="1280" height="960" loading="lazy" alt="Urządzenie elektroniczne w narożnikach ochronnych z grzybni"><figcaption><h3>Elektronika i AGD</h3><p>Profile krawędziowe zastępują styropianowe kształtki w kartonie. Chronią narożniki, czyli miejsca najbardziej narażone przy upadku.</p></figcaption></figure>
+      <figure><img src="img/kosmetyki.webp" width="480" height="360" loading="lazy" alt="Flakon perfum w opakowaniu z grzybni"><figcaption><h3>Kosmetyki i produkty premium</h3><p>Naturalna faktura jest częścią doświadczenia rozpakowania. Na powierzchni można odcisnąć logo bez farby i naklejek.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="offer" class="wrap" data-view="offer" data-tab="Oferta">
+    <div class="section-head">
+      <h2>Modele współpracy</h2>
+      <p>Od seryjnej produkcji po pojedynczy, autorski projekt.</p>
+    </div>
+    <div class="offers">
+      <article>
+        <img src="img/b2b.webp" width="664" height="996" loading="lazy" alt="Hala produkcyjna z linią transportową i regałami" style="object-position:50% 78%">
+        <div>
+          <p class="who">B2B</p>
+          <h3>Matryce dedykowane</h3>
+          <p>Dla dużych przedsiębiorstw. Projektujemy i drukujemy formy pod kształt Twojego produktu. Gwarantowana skala i powtarzalność biomasy.</p>
+          <a href="#contact" class="btn btn-outline" data-interest="0">Rozpocznij projekt</a>
+        </div>
+      </article>
+      <article>
+        <img src="img/detal.webp" width="1200" height="896" loading="lazy" alt="Butelka w opakowaniu z grzybni">
+        <div>
+          <p class="who">Detal i e-commerce</p>
+          <h3>Formy standardowe</h3>
+          <p>Dla mniejszych firm i e-commerce. Pudełka na wino, słoiki i elektronikę dostępne od ręki, bez kosztów przygotowania matrycy.</p>
+          <a href="#contact" class="btn btn-outline" data-interest="1">Zapytaj o formy</a>
+        </div>
+      </article>
+      <article>
+        <img src="img/substrat.webp" width="1280" height="960" loading="lazy" alt="Forma wypełniona substratem, obok gotowa donica z grzybni">
+        <div>
+          <p class="who">Grow it yourself</p>
+          <h3>Zestawy substratu</h3>
+          <p>Dla projektantów i hobbystów. Otrzymujesz zaszczepioną, żywą biomasę gotową do wypełnienia Twoich autorskich form.</p>
+          <a href="#contact" class="btn btn-outline" data-interest="2">Zapytaj o substrat</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap faq" data-view="knowledge" data-tab="Pytania">
+    <h2>Częste pytania</h2>
+    <div>
       <details open><summary>Czy z opakowania wyrosną grzyby?</summary><p>Nie. Suszenie w podwyższonej temperaturze zatrzymuje wzrost, zanim grzybnia wytworzy owocniki.</p></details>
       <details><summary>Jak długo można je przechowywać?</summary><p>W suchym i przewiewnym miejscu bezterminowo, jak podaje producent Grown bio <a href="#src-1">[1]</a>. Rozkład zaczyna się dopiero przy stałej wilgoci i kontakcie z glebą.</p></details>
       <details><summary>Czy opakowanie może zmoknąć?</summary><p>Krótki deszcz lub zachlapanie zwykle nie szkodzi. Przy dłuższym kontakcie materiał chłonie wodę i traci sztywność, dlatego w transporcie powinien być w kartonie.</p></details>
@@ -231,32 +228,21 @@
     </div>
   </section>
 
-  <section id="order" class="contact wrap">
-    <div class="reveal">
-      <h2>Zainicjuj wzrost.</h2>
-      <p>Nasi inżynierowie bioprocesowi odezwą się w ciągu 24h z techniczną wyceną Twojego projektu.</p>
+  <section id="law" class="wrap" data-view="knowledge" data-tab="Prawo UE">
+    <div class="section-head">
+      <h2>Nowe prawo opakowaniowe w UE</h2>
+      <p>Rozporządzenie PPWR (UE) 2025/40 zmienia wymagania wobec firm, które pakują i wysyłają produkty <a href="#src-11">[11]</a>.</p>
     </div>
-    <!-- Wpisz adres, na który mają trafiać zapytania: data-email="adres@twojadomena.pl" -->
-    <form id="orderForm" class="reveal" data-email="">
-      <fieldset>
-        <legend>Czego dotyczy zapytanie?</legend>
-        <label class="chip"><input type="radio" name="interest" value="Matryce dedykowane" checked><span>Matryce dedykowane</span></label>
-        <label class="chip"><input type="radio" name="interest" value="Formy standardowe"><span>Formy standardowe</span></label>
-        <label class="chip"><input type="radio" name="interest" value="Zestawy substratu"><span>Zestawy substratu</span></label>
-      </fieldset>
-      <label for="name">Nazwa firmy / imię</label>
-      <input id="name" name="name" type="text" autocomplete="organization" required>
-      <label for="email">E-mail kontaktowy</label>
-      <input id="email" name="email" type="email" autocomplete="email" required>
-      <label for="spec">Specyfikacja</label>
-      <textarea id="spec" name="spec" rows="4" placeholder="Wymiary, ilość, rodzaj produktu"></textarea>
-      <button type="submit" class="btn btn-solid">Wyślij zapytanie</button>
-      <p class="status" id="formStatus" role="status"></p>
-    </form>
+    <ol class="dates">
+      <li><strong>11.02.2025</strong><p>Rozporządzenie wchodzi w życie.</p></li>
+      <li class="now"><strong>12.08.2026</strong><p>Rozpoczyna się stosowanie przepisów. Kolejne obowiązki dochodzą etapami.</p></li>
+      <li><strong>12.02.2028</strong><p>Pustą przestrzeń w opakowaniach sprzedażowych trzeba ograniczyć do niezbędnego minimum.</p></li>
+      <li><strong>od 2030</strong><p>Najwyżej 50% pustej przestrzeni w opakowaniach zbiorczych, transportowych i e-commerce. Termin może się przesunąć wraz z aktem wykonawczym.</p></li>
+    </ol>
+    <p class="note">Wypełniacze, takie jak folia bąbelkowa, poduszki powietrzne i papier, liczą się jako pusta przestrzeń. Kształtka dopasowana do produktu pomaga zmniejszyć karton. To informacja ogólna, nie porada prawna.</p>
   </section>
-</main>
 
-<section class="wrap sources" id="sources" aria-labelledby="srcH">
+  <section id="sources" class="wrap sources" data-view="knowledge" data-tab="Źródła">
   <h2 id="srcH">Źródła</h2>
   <p>Dane opisują materiały i produkty z podanych publikacji, a nie wyniki badań produktów GrowPack.</p>
   <ol>
@@ -274,10 +260,38 @@
   </ol>
 </section>
 
+  <section id="contact" class="contact wrap" data-view="contact" data-tab="Kontakt">
+    <div>
+      <h2>Zainicjuj wzrost.</h2>
+      <p>Nasi inżynierowie bioprocesowi odezwą się w ciągu 24h z techniczną wyceną Twojego projektu.</p>
+    </div>
+    <!-- Wpisz adres, na który mają trafiać zapytania: data-email="adres@twojadomena.pl" -->
+    <form id="orderForm" data-email="">
+      <fieldset>
+        <legend>Czego dotyczy zapytanie?</legend>
+        <label class="chip"><input type="radio" name="interest" value="Matryce dedykowane" checked><span>Matryce dedykowane</span></label>
+        <label class="chip"><input type="radio" name="interest" value="Formy standardowe"><span>Formy standardowe</span></label>
+        <label class="chip"><input type="radio" name="interest" value="Zestawy substratu"><span>Zestawy substratu</span></label>
+      </fieldset>
+      <label for="name">Nazwa firmy / imię</label>
+      <input id="name" name="name" type="text" autocomplete="organization" required>
+      <label for="email">E-mail kontaktowy</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="spec">Specyfikacja</label>
+      <textarea id="spec" name="spec" rows="4" placeholder="Wymiary, ilość, rodzaj produktu"></textarea>
+      <button type="submit" class="btn btn-solid">Wyślij zapytanie</button>
+      <p class="status" id="formStatus" role="status"></p>
+    </form>
+  </section>
+
+  <nav class="pager wrap" id="pager" aria-label="Poprzednia i następna strona" hidden></nav>
+</main>
+
+
 <footer class="wrap">
   <p>© 2026 GrowPack IX | Systemy Biogeniczne</p>
   <p lang="en">Designed for Earth</p>
 </footer>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
