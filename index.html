@@ -1,366 +1,162 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GrowPack IX | Future Packaging Laboratory</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-base: #050505;
-            --text-main: #ffffff;
-            --text-dim: #888888;
-            --accent: #cbfb45;
-            --accent-glow: rgba(203, 251, 69, 0.3);
-            --glass-border: rgba(255, 255, 255, 0.15);
-            --glass-blur: blur(40px);
-            --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background-color: var(--bg-base);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.5;
-            /* Subtelna siatka techniczna w tle */
-            background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 60px 60px;
-        }
-
-        h1, h2, h3, .brand-text { font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; letter-spacing: -0.02em; }
-
-        /* CANVAS - DYNAMICZNY ROZROST */
-        #myceliumCanvas {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: 0; pointer-events: none; opacity: 0.9;
-        }
-
-        nav {
-            position: fixed; top: 0; left: 0; width: 100%; padding: 25px 5vw;
-            display: flex; justify-content: space-between; align-items: center;
-            background: rgba(5, 5, 5, 0.6); backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur); border-bottom: 1px solid var(--glass-border); z-index: 1000;
-        }
-
-        .logo { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text-main); text-decoration: none; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
-        .logo-box { width: 15px; height: 15px; background: var(--accent); box-shadow: 0 0 15px var(--accent); }
-
-        .nav-links { display: flex; gap: 40px; }
-        .nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; transition: 0.3s; }
-        .nav-links a:hover { color: var(--accent); }
-
-        .section-wrapper { position: relative; z-index: 10; }
-
-        /* HERO */
-        .hero { min-height: 100vh; display: grid; grid-template-columns: 1.2fr 0.8fr; padding: 120px 5vw 0; align-items: center; gap: 5vw; }
-        .tagline { display: inline-block; color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-size: 0.75rem; letter-spacing: 4px; margin-bottom: 20px; border: 1px solid var(--accent); padding: 6px 15px; background: rgba(203, 251, 69, 0.05); }
-        .hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: 1; margin-bottom: 30px; }
-        .hero p { font-size: 1.1rem; color: var(--text-dim); max-width: 500px; margin-bottom: 50px; }
-        
-        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 18px 40px; font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; transition: var(--transition); border: 1px solid transparent; cursor: pointer; }
-        .btn-solid { background: var(--accent); color: #000; }
-        .btn-solid:hover { background: #fff; transform: translateY(-5px); box-shadow: 0 10px 30px var(--accent-glow); }
-        .btn-outline { background: transparent; color: var(--text-main); border-color: var(--glass-border); }
-        .btn-outline:hover { border-color: var(--accent); background: rgba(203, 251, 69, 0.05); }
-
-        .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
-        .img-main { width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 0 30px rgba(0,0,0,0.5)); animation: float 6s ease-in-out infinite; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-
-        /* PROBLEM SEKCJA */
-        .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; padding: 150px 5vw; align-items: center; background: rgba(255,255,255,0.01); }
-        .stat-box { border-left: 2px solid var(--accent); padding-left: 30px; margin-bottom: 40px; }
-        .stat-box h3 { font-size: 3rem; color: var(--accent); line-height: 1; }
-        .stat-box p { color: var(--text-dim); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; }
-
-        /* PROCES - TWOJA GALERIA Z ANIMOWANYMI RAMKAMI */
-        .process-gallery { padding: 150px 5vw; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
-        .gallery-item { 
-            position: relative; height: 450px; overflow: hidden; background: #000;
-            border: 1px solid var(--glass-border); padding: 1px;
-        }
-        /* Efekt skanowania labolatoryjnego */
-        .gallery-item::after {
-            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
-            background: var(--accent); box-shadow: 0 0 15px var(--accent);
-            animation: scan 4s linear infinite; z-index: 5;
-        }
-        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
-
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: 0.6s; filter: grayscale(1); }
-        .gallery-item:hover img { opacity: 1; filter: grayscale(0); transform: scale(1.05); }
-        .gallery-label { position: absolute; bottom: 20px; left: 20px; background: var(--accent); color: #000; padding: 5px 15px; font-weight: 700; font-size: 0.75rem; z-index: 10; }
-
-        /* PRODUKTY - TWOJE MODELE DOSTAW */
-        .products { padding: 150px 5vw; background: rgba(0,0,0,0.3); }
-        .grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
-        .product-card { background: #0a0a0a; border: 1px solid var(--glass-border); display: flex; flex-direction: column; transition: var(--transition); }
-        .product-card:hover { border-color: var(--accent); transform: translateY(-10px); }
-        .product-img-wrapper { height: 280px; border-bottom: 1px solid var(--glass-border); overflow: hidden; }
-        .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
-        .product-content { padding: 40px; }
-        .product-number { color: var(--accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; display: block; margin-bottom: 10px; }
-
-        /* CIEKAWOSTKI - CHITYNA I WŁAŚCIWOŚCI */
-        .facts-section { padding: 100px 5vw; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .fact-card { padding: 40px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.02); }
-        .fact-card h4 { color: var(--accent); margin-bottom: 15px; }
-        .fact-card p { font-size: 0.9rem; color: var(--text-dim); }
-
-        /* KONTAKT */
-        .contact-section { padding: 150px 5vw; display: grid; grid-template-columns: 1fr 1fr; gap: 10vw; }
-        .form-input { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--glass-border); padding: 20px 0; color: #fff; font-family: inherit; outline: none; margin-bottom: 40px; font-size: 1rem; transition: 0.3s; }
-        .form-input:focus { border-bottom-color: var(--accent); }
-
-        footer { padding: 60px 5vw; border-top: 1px solid var(--glass-border); display: flex; justify-content: space-between; color: var(--text-dim); font-size: 0.8rem; }
-
-        .fade-up { opacity: 0; transform: translateY(30px); transition: var(--transition); }
-        .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-        @media (max-width: 1024px) {
-            .hero, .impact-grid, .grid-container, .gallery-grid, .contact-section { grid-template-columns: 1fr; }
-            .hero { padding-top: 150px; text-align: center; }
-            .hero p { margin: 0 auto 40px; }
-            .hero-visual { order: -1; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowPack IX | Opakowania z grzybni zamiast styropianu</title>
+<meta name="description" content="Hodujemy opakowania z grzybni i odpadów rolniczych: kompostowalna alternatywa dla styropianu. Matryce dedykowane, formy standardowe i zestawy substratu.">
+<meta name="theme-color" content="#050505">
+<link rel="canonical" href="https://ixdesignhh-design.github.io/GrowPack/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="GrowPack IX: opakowania z grzybni">
+<meta property="og:description" content="Kompostowalna alternatywa dla styropianu, wyhodowana z grzybni i odpadów rolniczych.">
+<meta property="og:url" content="https://ixdesignhh-design.github.io/GrowPack/">
+<meta property="og:image" content="https://ixdesignhh-design.github.io/GrowPack/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Crect x='7' y='7' width='18' height='18' fill='%23cbfb45'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<canvas id="mycelium" aria-hidden="true"></canvas>
 
-    <canvas id="myceliumCanvas"></canvas>
+<header class="nav">
+  <a href="#top" class="logo"><span class="logo-box"></span>GrowPack</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Główna nawigacja">
+    <a href="#process">Technologia</a>
+    <a href="#tech">Oferta</a>
+    <a href="#facts">Materiał</a>
+    <a href="#order" class="nav-cta">Kontakt</a>
+  </nav>
+</header>
 
-    <nav>
-        <a href="#" class="logo"><div class="logo-box"></div>GrowPack</a>
-        <div class="nav-links">
-            <a href="#process">Technologia</a>
-            <a href="#tech">Oferta</a>
-            <a href="#order">Kontakt</a>
-        </div>
-    </nav>
-
-    <div class="section-wrapper">
-        <!-- HERO -->
-        <section class="hero">
-            <div class="hero-text fade-up">
-                <span class="tagline">GROWN NOT MANUFACTURED</span>
-                <h1>Forma, która <span style="color: var(--accent);">oddycha</span> naturą.</h1>
-                <p>Porzucamy toksyczny styropian. Hodujemy opakowania z grzybni i odpadów rolniczych, tworząc w pełni kompostowalną alternatywę dla przemysłu i klienta detalicznego.</p>
-                <div style="display: flex; gap: 20px; justify-content: flex-start;">
-                    <a href="#order" class="btn btn-solid">Zamówienia Hurtowe</a>
-                    <a href="#tech" class="btn btn-outline">Sklep Online</a>
-                </div>
-            </div>
-            <div class="hero-visual fade-up" style="transition-delay: 0.2s;">
-                <img src="hero.png" class="img-main" alt="Produkt MycoForm">
-            </div>
-        </section>
-
-        <!-- IMPACT: PROBLEM ŚMIECI -->
-        <section class="impact-grid">
-            <div class="fade-up">
-                <span class="tagline">EKOLOGIA</span>
-                <h2>Koniec ery styropianu.</h2>
-                <p style="color: var(--text-dim); margin-top: 20px;">Co roku produkujemy miliony ton odpadów EPS (styropian), które potrzebują 500 lat na rozkład. MycoForm rozwiązuje ten problem u źródła. Nasze opakowanie to nie śmieć – to nawóz.</p>
-            </div>
-            <div class="fade-up">
-                <div class="stat-box"><h3>500 LAT</h3><p>Czas rozkładu plastiku</p></div>
-                <div class="stat-box"><h3>45 DNI</h3><p>Czas rozkładu GrowPack</p></div>
-                <div class="stat-box"><h3>-90%</h3><p>Mniejsza emisja CO2</p></div>
-            </div>
-        </section>
-
-        <!-- PROCES: TWOJA ORYGINALNA GALERIA -->
-        <section id="process" class="process-gallery">
-            <div class="fade-up" style="text-align: center; margin-bottom: 50px;">
-                <h2>Inżynieria Wzrostu</h2>
-                <p style="color: var(--text-dim);">Od biomasy po naturalne spajanie strukturą chitynową.</p>
-            </div>
-            <div class="gallery-grid fade-up">
-                <div class="gallery-item">
-                    <img src="proces-1.png" alt="Mikroskopia">
-                    <div class="gallery-label">01 / WIĄZANIA CHITYNOWE</div>
-                </div>
-                <div class="gallery-item">
-                    <img src="proces-2.png" alt="Substrat">
-                    <div class="gallery-label">02 / MIESZANIE SUBSTRATU</div>
-                </div>
-                <div class="gallery-item">
-                    <img src="proces-3.png" alt="Formowanie">
-                    <div class="gallery-label">03 / FORMOWANIE BRYŁ</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PRODUKTY: MODELE DOSTAW -->
-        <section id="tech" class="products">
-            <div class="fade-up" style="margin-bottom: 60px;">
-                <span class="tagline">OFERTA</span>
-                <h2>Modele Współpracy</h2>
-            </div>
-            <div class="grid-container fade-up">
-                <!-- B2B -->
-                <div class="product-card">
-                    <div class="product-img-wrapper"><img src="produkt-b2b.png" alt="B2B"></div>
-                    <div class="product-content">
-                        <span class="product-number">MODEL 01 / B2B</span>
-                        <h3>Matryce Dedykowane</h3>
-                        <p>Dla dużych przedsiębiorstw. Projektujemy i drukujemy formy pod kształt Twojego produktu. Gwarantowana skala i powtarzalność biomasy.</p>
-                        <a href="#order" class="btn btn-outline" style="width: 100%; font-size: 0.7rem;">Rozpocznij Projekt</a>
-                    </div>
-                </div>
-                <!-- B2C -->
-                <div class="product-card">
-                    <div class="product-img-wrapper"><img src="produkt-detal.png" alt="B2C"></div>
-                    <div class="product-content">
-                        <span class="product-number">MODEL 02 / RETAIL</span>
-                        <h3>Formy Standardowe</h3>
-                        <p>Dla mniejszych firm i e-commerce. Pudełka na wino, słoiki i elektronikę dostępne od ręki, bez kosztów przygotowania matrycy.</p>
-                        <a href="#" class="btn btn-outline" style="width: 100%; font-size: 0.7rem;">Sklep Detaliczny</a>
-                    </div>
-                </div>
-                <!-- DIY -->
-                <div class="product-card">
-                    <div class="product-img-wrapper"><img src="produkt-diy.png" alt="DIY"></div>
-                    <div class="product-content">
-                        <span class="product-number">MODEL 03 / GIY</span>
-                        <h3>Zestawy Substratu</h3>
-                        <p>Dla projektantów i hobbystów. Otrzymujesz zaszczepioną, żywą biomasę gotową do wypełnienia Twoich autorskich form.</p>
-                        <a href="#" class="btn btn-outline" style="width: 100%; font-size: 0.7rem;">Kup Substrat</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CIEKAWOSTKI -->
-        <section class="facts-section fade-up">
-            <div class="fact-card">
-                <h4>Wodoodporność Chityny</h4>
-                <p>Grzybnia naturalnie produkuje polimery chitynowe (te same co u krabów), dzięki czemu opakowania są hydrofobowe i bardzo wytrzymałe.</p>
-            </div>
-            <div class="fact-card">
-                <h4>Ognioodporność</h4>
-                <p>Materiał mycelium jest naturalnie trudnopalny, co czyni go bezpieczniejszą alternatywą dla styropianu w transporcie elektroniki.</p>
-            </div>
-            <div class="fact-card">
-                <h4>Upcykling Rolniczy</h4>
-                <p>Nie uprawiamy grzybni na drogich surowcach. Używamy słomy i konopi, które są produktem ubocznym lokalnego rolnictwa.</p>
-            </div>
-        </section>
-
-        <!-- KONTAKT -->
-        <section id="order" class="contact-section">
-            <div class="fade-up">
-                <h2 style="font-size: 3rem; line-height: 1;">Zainicjuj<br>Wzrost.</h2>
-                <p style="margin-top: 30px; color: var(--text-dim);">Nasi inżynierowie bioprocesowi odezwą się w ciągu 24h z techniczną wyceną Twojego projektu.</p>
-            </div>
-            <div class="fade-up">
-                <form>
-                    <input type="text" placeholder="NAZWA FIRMY / IMIĘ" class="form-input" required>
-                    <input type="email" placeholder="E-MAIL KONTAKTOWY" class="form-input" required>
-                    <textarea placeholder="SPECYFIKACJA (WYMIARY, ILOŚĆ)" class="form-input" rows="1" style="resize: none;"></textarea>
-                    <button type="submit" class="btn btn-solid" style="width: 100%;">Wyślij Zapytanie</button>
-                </form>
-            </div>
-        </section>
-
-        <footer>
-            <div>© 2026 MYCO/FORM HH | Systemy Biogeniczne</div>
-            <div>Designed for Earth</div>
-        </footer>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <p class="tagline" lang="en">Grown, not manufactured</p>
+      <h1>Forma, która <em>oddycha</em> naturą.</h1>
+      <p class="lead">Porzucamy toksyczny styropian. Hodujemy opakowania z grzybni i odpadów rolniczych, tworząc w pełni kompostowalną alternatywę dla przemysłu i klienta detalicznego.</p>
+      <div class="actions">
+        <a href="#order" class="btn btn-solid" data-interest="Matryce dedykowane">Zamówienia hurtowe</a>
+        <a href="#tech" class="btn btn-outline">Zobacz ofertę</a>
+      </div>
     </div>
+    <div class="hero-visual">
+      <img src="img/hero.webp" width="939" height="768" fetchpriority="high" alt="Opakowania z grzybni chroniące ceramiczne kubki, flakon perfum i elektronikę">
+    </div>
+  </section>
 
-    <script>
-        // Intersection Observer do animacji
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+  <section class="impact wrap">
+    <div class="impact-head reveal">
+      <h2>Koniec ery styropianu.</h2>
+      <p>Co roku produkujemy miliony ton odpadów EPS (styropian), które potrzebują 500 lat na rozkład. GrowPack rozwiązuje ten problem u źródła. Nasze opakowanie to nie śmieć – to nawóz.</p>
+    </div>
+    <div class="decay reveal">
+      <div class="decay-row">
+        <p><strong>500 lat</strong> rozkłada się styropian</p>
+        <div class="bar bar-eps"></div>
+      </div>
+      <div class="decay-row">
+        <p><strong class="lime">45 dni</strong> rozkłada się GrowPack</p>
+        <div class="bar bar-gp"></div>
+      </div>
+      <p class="note">Oba paski mają tę samą skalę. Dolny i tak pogrubiliśmy, żeby było go widać.</p>
+    </div>
+    <p class="co2 reveal"><strong>−90%</strong> <span>emisji CO₂ w porównaniu ze styropianem</span></p>
+  </section>
 
-        // --- MYCELIUM GROWTH SCRIPT (SCROLL-BASED) ---
-        const canvas = document.getElementById('myceliumCanvas');
-        const ctx = canvas.getContext('2d');
-        let width, height, hyphae = [];
-        let scrollPercent = 0;
+  <section id="process" class="wrap">
+    <div class="section-head reveal">
+      <h2>Inżynieria wzrostu</h2>
+      <p>Od biomasy po naturalne spajanie strukturą chitynową.</p>
+    </div>
+    <ol class="process reveal">
+      <li><img src="img/mieszanie.webp" width="663" height="373" loading="lazy" alt="Biomasa wsypywana do leja silosu"><h3><span>1</span>Mieszanie substratu</h3></li>
+      <li><img src="img/formowanie.webp" width="1200" height="896" loading="lazy" alt="Dłonie w rękawicach dociskające substrat w formie"><h3><span>2</span>Formowanie brył</h3></li>
+      <li><img src="img/chityna.webp" width="1200" height="896" loading="lazy" alt="Splecione strzępki grzybni w dużym powiększeniu"><h3><span>3</span>Wiązania chitynowe</h3></li>
+    </ol>
+  </section>
 
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        window.addEventListener('scroll', () => {
-            // Obliczanie postępu scrollowania (0 do 1)
-            scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-        });
-        resize();
+  <section id="tech" class="wrap">
+    <div class="section-head reveal">
+      <h2>Modele współpracy</h2>
+      <p>Od seryjnej produkcji po pojedynczy, autorski projekt.</p>
+    </div>
+    <div class="offers reveal">
+      <article>
+        <img src="img/b2b.webp" width="664" height="996" loading="lazy" alt="Hala produkcyjna z linią transportową i regałami" style="object-position:50% 78%">
+        <div>
+          <p class="who">B2B</p>
+          <h3>Matryce dedykowane</h3>
+          <p>Dla dużych przedsiębiorstw. Projektujemy i drukujemy formy pod kształt Twojego produktu. Gwarantowana skala i powtarzalność biomasy.</p>
+          <a href="#order" class="btn btn-outline" data-interest="Matryce dedykowane">Rozpocznij projekt</a>
+        </div>
+      </article>
+      <article>
+        <img src="img/detal.webp" width="1200" height="896" loading="lazy" alt="Butelka w opakowaniu z grzybni">
+        <div>
+          <p class="who">Detal i e-commerce</p>
+          <h3>Formy standardowe</h3>
+          <p>Dla mniejszych firm i e-commerce. Pudełka na wino, słoiki i elektronikę dostępne od ręki, bez kosztów przygotowania matrycy.</p>
+          <a href="#order" class="btn btn-outline" data-interest="Formy standardowe">Zapytaj o formy</a>
+        </div>
+      </article>
+      <article>
+        <img src="img/substrat.webp" width="720" height="540" loading="lazy" alt="Forma wypełniona substratem">
+        <div>
+          <p class="who">Grow it yourself</p>
+          <h3>Zestawy substratu</h3>
+          <p>Dla projektantów i hobbystów. Otrzymujesz zaszczepioną, żywą biomasę gotową do wypełnienia Twoich autorskich form.</p>
+          <a href="#order" class="btn btn-outline" data-interest="Zestawy substratu">Zapytaj o substrat</a>
+        </div>
+      </article>
+    </div>
+  </section>
 
-        class Hypha {
-            constructor(x, y, angle) {
-                this.init(x, y, angle);
-            }
-            init(x, y, angle) {
-                this.x = x || Math.random() * width;
-                this.y = y || (Math.random() > 0.5 ? -20 : height + 20);
-                this.angle = angle || (this.y < 0 ? Math.PI/2 : -Math.PI/2);
-                this.speed = Math.random() * 2 + 0.5;
-                this.life = Math.random() * 200 + 100;
-                this.age = 0;
-            }
-            grow() {
-                this.age++;
-                if (this.age > this.life) return false;
+  <section id="facts" class="facts">
+    <div class="wrap">
+      <h2 class="reveal">Co potrafi grzybnia</h2>
+      <dl class="reveal">
+        <div><dt>Wodoodporność chityny</dt><dd>Grzybnia naturalnie produkuje polimery chitynowe (te same co u krabów), dzięki czemu opakowania są hydrofobowe i bardzo wytrzymałe.</dd></div>
+        <div><dt>Ognioodporność</dt><dd>Materiał mycelium jest naturalnie trudnopalny, co czyni go bezpieczniejszą alternatywą dla styropianu w transporcie elektroniki.</dd></div>
+        <div><dt>Upcykling rolniczy</dt><dd>Nie uprawiamy grzybni na drogich surowcach. Używamy słomy i konopi, które są produktem ubocznym lokalnego rolnictwa.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-                let oldX = this.x;
-                let oldY = this.y;
+  <section id="order" class="contact wrap">
+    <div class="reveal">
+      <h2>Zainicjuj wzrost.</h2>
+      <p>Nasi inżynierowie bioprocesowi odezwą się w ciągu 24h z techniczną wyceną Twojego projektu.</p>
+    </div>
+    <!-- Wpisz adres, na który mają trafiać zapytania: data-email="adres@twojadomena.pl" -->
+    <form id="orderForm" class="reveal" data-email="">
+      <fieldset>
+        <legend>Czego dotyczy zapytanie?</legend>
+        <label class="chip"><input type="radio" name="interest" value="Matryce dedykowane" checked><span>Matryce dedykowane</span></label>
+        <label class="chip"><input type="radio" name="interest" value="Formy standardowe"><span>Formy standardowe</span></label>
+        <label class="chip"><input type="radio" name="interest" value="Zestawy substratu"><span>Zestawy substratu</span></label>
+      </fieldset>
+      <label for="name">Nazwa firmy / imię</label>
+      <input id="name" name="name" type="text" autocomplete="organization" required>
+      <label for="email">E-mail kontaktowy</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="spec">Specyfikacja</label>
+      <textarea id="spec" name="spec" rows="4" placeholder="Wymiary, ilość, rodzaj produktu"></textarea>
+      <button type="submit" class="btn btn-solid">Wyślij zapytanie</button>
+      <p class="status" id="formStatus" role="status"></p>
+    </form>
+  </section>
+</main>
 
-                // Grzybnia staje się bardziej chaotyczna i rozgałęziona im głębiej scrollujemy
-                this.angle += (Math.random() - 0.5) * (0.15 + scrollPercent * 0.4);
-                this.x += Math.cos(this.angle) * this.speed;
-                this.y += Math.sin(this.angle) * this.speed;
-
-                ctx.beginPath();
-                ctx.moveTo(oldX, oldY);
-                ctx.lineTo(this.x, this.y);
-                
-                // Jasność linii rośnie wraz ze scrollem
-                ctx.strokeStyle = `rgba(203, 251, 69, ${0.1 + scrollPercent * 0.6})`;
-                ctx.lineWidth = 0.5 + scrollPercent * 1.5;
-                ctx.stroke();
-
-                // Rozgałęzianie się (częstsze na dole strony)
-                if (Math.random() < (0.01 + scrollPercent * 0.05) && hyphae.length < (50 + scrollPercent * 350)) {
-                    hyphae.push(new Hypha(this.x, this.y, this.angle + (Math.random() > 0.5 ? 0.8 : -0.8)));
-                }
-
-                // Śmierć poza ekranem
-                if (this.x < -100 || this.x > width + 100 || this.y < -100 || this.y > height + 100) return false;
-
-                return true;
-            }
-        }
-
-        function animate() {
-            // "Oczyszczanie" tła - zostawia smugi, które zanikają wolniej im głębiej jesteśmy
-            ctx.fillStyle = `rgba(5, 5, 5, ${0.05 - scrollPercent * 0.03})`;
-            ctx.fillRect(0, 0, width, height);
-
-            hyphae = hyphae.filter(h => h.grow());
-
-            // Stałe uzupełnianie populacji zależne od scrolla
-            if (hyphae.length < (20 + scrollPercent * 200)) {
-                hyphae.push(new Hypha());
-            }
-
-            requestAnimationFrame(animate);
-        }
-
-        animate();
-    </script>
+<footer class="wrap">
+  <p>© 2026 GrowPack IX | Systemy Biogeniczne</p>
+  <p lang="en">Designed for Earth</p>
+</footer>
+<script src="script.js"></script>
 </body>
 </html>
